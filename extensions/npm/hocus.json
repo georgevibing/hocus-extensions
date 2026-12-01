@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "npm",
+  "name": "npm Registry",
+  "version": "1.0.0",
+  "description": "Search npm packages with version, score, install commands, and repository links.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["npm", "node", "javascript", "typescript", "packages", "pnpm"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["registry.npmjs.org"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search npm Packages",
+      "subtitle": "npm",
+      "description": "Search packages on the npm registry and copy install commands.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["npm", "pnpm", "yarn", "package", "registry"]
+    }
+  ]
+}

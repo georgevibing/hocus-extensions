@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="aws-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252F3E" />
+      <stop offset="100%" stop-color="#131921" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#aws-bg)" stroke="#FF9900" stroke-opacity="0.35" stroke-width="1.5" />
+  <polygon points="32,14 47,22 32,30 17,22" fill="#FF9900" />
+  <polygon points="17,24 31,32 31,44 17,36" fill="#FFFFFF" fill-opacity="0.92" />
+  <polygon points="47,24 33,32 33,44 47,36" fill="#CBD5E1" fill-opacity="0.82" />
+  <path d="M16 47 C24 53 40 53 48 47" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round" />
+  <polyline points="44,45 49,47 47,52" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

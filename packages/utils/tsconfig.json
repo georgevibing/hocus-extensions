@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@hocus/api": ["../api/src/index.d.ts"]
+    }
+  },
+  "include": ["src/**/*.d.ts"]
+}

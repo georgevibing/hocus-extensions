@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a bug in a published extension, @hocus/api, @hocus/utils, or hocus-ext CLI.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Affected Extension or Package
+      description: Extension slug (e.g., `github-prs`) or package (`@hocus/api`, `@hocus/utils`, `hocus-ext`).
+      placeholder: github-prs
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version & Environment
+      description: Extension version, Hocus version, OS, and (if CLI) Node.js version.
+      placeholder: "ext v1.0.0 · Hocus 0.x · macOS 15.x"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Clear steps to trigger the issue.
+      placeholder: |
+        1. Open Hocus and run ...
+        2. Type ...
+        3. Press Enter
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Message / Logs (optional)
+      description: Paste any toast error, CLI output, or extension stack trace. Make sure to redact API tokens!
+      render: text

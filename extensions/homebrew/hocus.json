@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "homebrew",
+  "name": "Homebrew",
+  "version": "1.0.0",
+  "description": "Search Homebrew formulae and casks, inspect package details, and manage installed formulae.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["homebrew", "brew", "packages", "formulae", "cask", "macos"],
+  "platforms": ["macos", "linux"],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["formulae.brew.sh"],
+    "exec": ["brew"],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Homebrew Formulae",
+      "subtitle": "Homebrew",
+      "description": "Search Homebrew formulae and install or inspect them.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["brew", "formula", "install", "cask"]
+    },
+    {
+      "name": "installed",
+      "title": "Installed Homebrew Formulae",
+      "subtitle": "Homebrew",
+      "description": "List installed Homebrew formulae with upgrade and uninstall actions.",
+      "mode": "view",
+      "entry": "src/installed.tsx",
+      "keywords": ["brew", "installed", "upgrade", "uninstall"]
+    }
+  ]
+}

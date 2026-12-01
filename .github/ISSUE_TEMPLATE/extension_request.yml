@@ -1,0 +1,44 @@
+name: Extension Request
+description: Suggest a new extension or Raycast MIT port for the Hocus Store.
+title: "[Extension Request]: "
+labels: ["extension-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an extension you would like to see in the official Hocus Store.
+        Tip: You can also build local extensions immediately inside Hocus using **Create Extension with AI**!
+
+  - type: input
+    id: name
+    attributes:
+      label: Extension Name
+      description: Name of the tool, service, or workflow.
+      placeholder: e.g., Linear, Docker, Cloudflare Workers
+    validations:
+      required: true
+
+  - type: textarea
+    id: commands
+    attributes:
+      label: Desired Commands & Actions
+      description: What commands should this extension provide and what actions should be available?
+      placeholder: |
+        - Search Issues (open in browser, copy ID, change status)
+        - Create Issue (form with title, priority, team)
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Upstream API, CLI, or MIT Raycast Extension (optional)
+      description: Link to API docs, CLI tool, or an existing MIT-licensed Raycast extension.
+      placeholder: https://github.com/...
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be interested in building or co-authoring a PR for this extension.

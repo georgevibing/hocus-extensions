@@ -1,0 +1,26 @@
+{
+  "name": "hocus-extensions-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official extension registry, TypeScript SDK (@hocus/api, @hocus/utils), and CLI (hocus-ext) for Hocus.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgevibing/hocus-extensions.git"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build:sdk": "tsc --noEmit -p packages/api/tsconfig.json && tsc --noEmit -p packages/utils/tsconfig.json",
+    "validate": "node packages/cli/bin/hocus-ext.mjs validate --all",
+    "build:registry": "node packages/cli/bin/hocus-ext.mjs registry --update-readme",
+    "test": "node --test packages/cli/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "hocus-ext": "workspace:*",
+    "typescript": "^5.8.0"
+  }
+}

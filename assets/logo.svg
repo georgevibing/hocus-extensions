@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Hocus Extensions Logo">
+  <defs>
+    <!-- Obsidian Liquid Glass Base -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171923" />
+      <stop offset="52%" stop-color="#0D0F16" />
+      <stop offset="100%" stop-color="#07080C" />
+    </linearGradient>
+
+    <!-- 135 deg Fresnel Glass Rim -->
+    <linearGradient id="fresnelRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
+      <stop offset="28%" stop-color="#F4B38A" stop-opacity="0.22" />
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#E8875A" stop-opacity="0.34" />
+    </linearGradient>
+
+    <!-- Inner Glass Specular Sheath -->
+    <radialGradient id="topSheen" cx="28%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="48%" stop-color="#E8875A" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Copper Prism Gradient (Hocus Brand) -->
+    <linearGradient id="copperMain" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F7D2C0" />
+      <stop offset="42%" stop-color="#F4B38A" />
+      <stop offset="100%" stop-color="#E8875A" />
+    </linearGradient>
+
+    <linearGradient id="copperFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0E7" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#E8875A" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#A8512B" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="lensGlass" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#F4B38A" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#7CC4FF" stop-opacity="0.16" />
+    </linearGradient>
+
+    <!-- Warm Ambient Core Glow -->
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#E8875A" stop-opacity="0.36" />
+      <stop offset="55%" stop-color="#E8875A" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#E8875A" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Liquid Glass Squircle -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bgGrad)" />
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#topSheen)" />
+  <rect x="22" y="22" width="468" height="468" rx="110" fill="none" stroke="url(#fresnelRim)" stroke-width="3" />
+
+  <!-- Subtle Inner Hairline -->
+  <rect x="34" y="34" width="444" height="444" rx="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5" />
+
+  <!-- Ambient Copper Aura -->
+  <circle cx="256" cy="256" r="196" fill="url(#coreGlow)" />
+
+  <!-- Outer Precision Lens Ring -->
+  <circle cx="256" cy="256" r="168" fill="url(#lensGlass)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#F4B38A" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="6 10" />
+
+  <!-- Geometric Folded Copper H + Central Prism Aperture -->
+  <g filter="url(#softGlow)">
+    <!-- Left folded copper pillar -->
+    <path d="M148 134 C148 122 158 112 170 112 L198 112 C210 112 220 122 220 134 L220 220 L256 256 L220 292 L220 378 C220 390 210 400 198 400 L170 400 C158 400 148 390 148 378 Z" fill="url(#copperMain)" />
+    <!-- Left bevel highlight -->
+    <path d="M148 134 C148 122 158 112 170 112 L186 112 L186 400 L170 400 C158 400 148 390 148 378 Z" fill="#FFFFFF" fill-opacity="0.18" />
+
+    <!-- Right folded copper pillar -->
+    <path d="M364 134 C364 122 354 112 342 112 L314 112 C302 112 292 122 292 134 L292 220 L256 256 L292 292 L292 378 C292 390 302 400 314 400 L342 400 C354 400 364 390 364 378 Z" fill="url(#copperFacet)" />
+    <!-- Right bevel highlight -->
+    <path d="M326 112 L342 112 C354 112 364 122 364 134 L364 378 C364 390 354 400 342 400 L326 400 Z" fill="#000000" fill-opacity="0.16" />
+
+    <!-- Prism Diamond Aperture Bridge -->
+    <polygon points="256,198 314,256 256,314 198,256" fill="#0B0D14" stroke="url(#copperMain)" stroke-width="5" />
+    <!-- Inner Refractive Core -->
+    <polygon points="256,222 290,256 256,290 222,256" fill="url(#copperMain)" fill-opacity="0.92" />
+    <polygon points="256,222 290,256 256,256" fill="#FFFFFF" fill-opacity="0.45" />
+  </g>
+
+  <!-- Corner Extension Socket Nodes (Modular Extension Motif) -->
+  <g fill="#F7D2C0" fill-opacity="0.72">
+    <circle cx="256" cy="88" r="5" />
+    <circle cx="424" cy="256" r="5" />
+    <circle cx="256" cy="424" r="5" />
+    <circle cx="88" cy="256" r="5" />
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "unsplash",
+  "name": "Unsplash",
+  "version": "1.0.0",
+  "description": "Browse high-resolution Unsplash photography in a visual grid and copy URLs or attribution.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Media", "Design"],
+  "keywords": ["unsplash", "photos", "wallpaper", "images", "stock", "photography"],
+  "platforms": [],
+  "permissions": {
+    "network": ["api.unsplash.com", "images.unsplash.com"],
+    "clipboard": true,
+    "secrets": true
+  },
+  "preferences": [
+    {
+      "name": "accessKey",
+      "title": "Unsplash Access Key",
+      "description": "Optional Unsplash API Access Key for live photo search. Curated collections work without a key.",
+      "kind": "password",
+      "required": false,
+      "placeholder": "Your Unsplash Access Key"
+    }
+  ],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Unsplash Photos",
+      "subtitle": "Unsplash",
+      "description": "Browse and search Unsplash photos in a visual grid, copy image URLs or attribution.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["photos", "images", "wallpapers", "pictures"]
+    }
+  ]
+}

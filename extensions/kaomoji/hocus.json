@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kaomoji",
+  "name": "Kaomoji",
+  "version": "1.0.0",
+  "description": "Zero-setup offline browser of 110+ categorized Japanese kaomoji. Press Enter to paste or Cmd+C to copy.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Communication", "Utilities"],
+  "keywords": ["kaomoji", "emoticon", "shrug", "table flip", "japanese", "ascii", "lenny"],
+  "platforms": [],
+  "permissions": {
+    "clipboard": true
+  },
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Kaomoji",
+      "subtitle": "Kaomoji",
+      "description": "Browse 110+ categorized Japanese kaomoji offline. Enter to paste, Cmd+C to copy.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["emoticons", "shrug", "flip", "cute", "faces"]
+    }
+  ]
+}

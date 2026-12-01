@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="wx-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#wx-bg)" />
+  <circle cx="40" cy="23" r="9" fill="#FACC15" />
+  <path d="M21 47H43A8 8 0 0 0 44.5 31.2A11 11 0 0 0 23.2 29.8A7.5 7.5 0 0 0 21 47Z" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "product-hunt",
+  "name": "Product Hunt",
+  "version": "1.0.0",
+  "description": "Browse today's featured Product Hunt launches via GraphQL API v2 and curated quick links.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Productivity", "News"],
+  "keywords": ["product-hunt", "launches", "startups", "apps", "tools", "featured"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["api.producthunt.com"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": true,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [
+    {
+      "name": "apiToken",
+      "title": "Product Hunt Developer Token",
+      "description": "Optional API v2 developer token from producthunt.com/v2/oauth/applications (stored in OS Keychain).",
+      "kind": "password",
+      "required": false,
+      "placeholder": "Your Product Hunt developer token"
+    }
+  ],
+  "commands": [
+    {
+      "name": "featured",
+      "title": "Featured Products",
+      "subtitle": "Product Hunt",
+      "description": "Browse featured Product Hunt launches and jump to Today, Topics, and Leaderboards.",
+      "mode": "view",
+      "entry": "src/featured.tsx",
+      "keywords": ["featured", "launches", "today", "products", "leaderboard"]
+    }
+  ]
+}

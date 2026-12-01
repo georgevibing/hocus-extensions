@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "giphy",
+  "name": "GIPHY",
+  "version": "1.0.0",
+  "description": "Search GIFs in a visual grid, copy GIF URLs or Markdown embeds, and browse trending reactions.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Media", "Communication"],
+  "keywords": ["giphy", "gif", "gifs", "memes", "reactions", "animated"],
+  "platforms": [],
+  "permissions": {
+    "network": ["api.giphy.com", "*.giphy.com"],
+    "clipboard": true,
+    "secrets": true
+  },
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "GIPHY API Key",
+      "description": "Optional GIPHY API key from developers.giphy.com for inline GIF search.",
+      "kind": "password",
+      "required": false,
+      "placeholder": "Your GIPHY API Key"
+    },
+    {
+      "name": "rating",
+      "title": "Content Rating",
+      "description": "Maximum content rating for returned GIFs.",
+      "kind": "dropdown",
+      "required": false,
+      "default": "g",
+      "data": [
+        { "title": "G: General Audiences", "value": "g" },
+        { "title": "PG: Parental Guidance", "value": "pg" },
+        { "title": "PG-13: Teens & Up", "value": "pg-13" }
+      ]
+    }
+  ],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search GIFs",
+      "subtitle": "GIPHY",
+      "description": "Search GIPHY GIFs in a visual grid and copy direct URLs or Markdown embeds.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["gif", "reaction", "meme", "trending"]
+    }
+  ]
+}

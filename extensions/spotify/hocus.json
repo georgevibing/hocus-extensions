@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "spotify",
+  "name": "Spotify",
+  "version": "1.0.0",
+  "description": "Control Spotify playback on macOS, inspect the current track, copy track links, and open Spotify Web.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Media"],
+  "keywords": ["spotify", "music", "player", "playback", "audio", "tracks"],
+  "platforms": ["macos"],
+  "permissions": {
+    "exec": ["osascript"],
+    "clipboard": true
+  },
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "controls",
+      "title": "Spotify Controls",
+      "subtitle": "Spotify",
+      "description": "View Now Playing, control playback, copy track URLs, and jump to Spotify Web.",
+      "mode": "view",
+      "entry": "src/controls.tsx",
+      "keywords": ["now playing", "track", "pause", "next", "previous"]
+    },
+    {
+      "name": "play-pause",
+      "title": "Toggle Play/Pause",
+      "subtitle": "Spotify",
+      "description": "Instantly toggle Spotify playback with a HUD notification.",
+      "mode": "no-view",
+      "entry": "src/play-pause.tsx",
+      "keywords": ["play", "pause", "toggle", "music"]
+    }
+  ]
+}

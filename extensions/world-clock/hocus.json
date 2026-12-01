@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "world-clock",
+  "name": "World Clock",
+  "version": "1.0.0",
+  "description": "Live world clock across 38+ global cities with pinned favorites, relative offsets, and instant time copying.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Utilities", "Productivity"],
+  "keywords": ["clock", "time", "timezone", "world", "utc", "cities"],
+  "platforms": [],
+  "permissions": {
+    "clipboard": true
+  },
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "clocks",
+      "title": "World Clock",
+      "subtitle": "World Clock",
+      "description": "View live time across 38+ global cities, pin favorites, and copy 12h/24h/ISO timestamps.",
+      "mode": "view",
+      "entry": "src/clocks.tsx",
+      "keywords": ["timezone", "time", "utc", "gmt", "cities"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="dns-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#dns-bg)" />
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#FFFFFF" stroke-width="2.4" />
+  <ellipse cx="32" cy="32" rx="9" ry="18" fill="none" stroke="#FFFFFF" stroke-width="2" />
+  <line x1="14" y1="32" x2="50" y2="32" stroke="#FFFFFF" stroke-width="2" />
+  <line x1="17" y1="22" x2="47" y2="22" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8" />
+  <line x1="17" y1="42" x2="47" y2="42" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8" />
+</svg>

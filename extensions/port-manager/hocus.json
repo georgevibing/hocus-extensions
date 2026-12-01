@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "port-manager",
+  "name": "Port Manager",
+  "version": "1.0.0",
+  "description": "Inspect listening TCP ports, identify owning processes, open localhost URLs, and kill processes.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["ports", "lsof", "localhost", "pid", "kill", "network", "tcp"],
+  "platforms": ["macos", "linux"],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": ["lsof", "kill"],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "ports",
+      "title": "Inspect Listening Ports",
+      "subtitle": "Port Manager",
+      "description": "List active listening TCP ports, copy URLs or PIDs, and terminate processes.",
+      "mode": "view",
+      "entry": "src/ports.tsx",
+      "keywords": ["port", "lsof", "kill", "localhost", "server"]
+    }
+  ]
+}

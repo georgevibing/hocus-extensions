@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "aws-console",
+  "name": "AWS Console",
+  "version": "1.0.0",
+  "description": "Instant zero-setup search across 70+ AWS Console services with region-aware deep-links.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Cloud", "Developer Tools"],
+  "keywords": ["aws", "amazon", "ec2", "s3", "lambda", "iam", "rds", "eks", "bedrock", "console"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [
+    {
+      "name": "defaultRegion",
+      "title": "Default AWS Region",
+      "description": "Initial AWS region selected when opening console services.",
+      "kind": "dropdown",
+      "required": false,
+      "default": "us-east-1",
+      "data": [
+        { "title": "US East (N. Virginia): us-east-1", "value": "us-east-1" },
+        { "title": "US East (Ohio): us-east-2", "value": "us-east-2" },
+        { "title": "US West (N. California): us-west-1", "value": "us-west-1" },
+        { "title": "US West (Oregon): us-west-2", "value": "us-west-2" },
+        { "title": "Europe (Ireland): eu-west-1", "value": "eu-west-1" },
+        { "title": "Europe (London): eu-west-2", "value": "eu-west-2" },
+        { "title": "Europe (Frankfurt): eu-central-1", "value": "eu-central-1" },
+        { "title": "Europe (Stockholm): eu-north-1", "value": "eu-north-1" },
+        { "title": "Asia Pacific (Singapore): ap-southeast-1", "value": "ap-southeast-1" },
+        { "title": "Asia Pacific (Sydney): ap-southeast-2", "value": "ap-southeast-2" },
+        { "title": "Asia Pacific (Tokyo): ap-northeast-1", "value": "ap-northeast-1" },
+        { "title": "Asia Pacific (Mumbai): ap-south-1", "value": "ap-south-1" }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "services",
+      "title": "AWS Console Services",
+      "subtitle": "AWS Console",
+      "description": "Search 70+ AWS services and open region-aware AWS Management Console pages.",
+      "mode": "view",
+      "entry": "src/services.tsx",
+      "keywords": ["aws", "console", "ec2", "s3", "lambda", "iam", "cloudwatch"]
+    }
+  ]
+}

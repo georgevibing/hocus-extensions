@@ -1,0 +1,80 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validate SDK, CLI & Extensions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Type-check @hocus/api and @hocus/utils SDK
+        run: pnpm build:sdk
+
+      - name: Run CLI test suite
+        run: pnpm test
+
+      - name: Determine changed extensions
+        id: changed
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_SHA="${{ github.event.pull_request.base.sha }}"
+            DIRS=$(git diff --name-only "$BASE_SHA" HEAD -- 'extensions/' | cut -d/ -f1-2 | sort -u)
+          else
+            DIRS=$(find extensions -mindepth 1 -maxdepth 1 -type d | sort)
+          fi
+
+          EXISTING=""
+          for d in $DIRS; do
+            if [ -f "$d/hocus.json" ]; then
+              EXISTING="$EXISTING $d"
+            fi
+          done
+          echo "dirs=$(echo "$EXISTING" | xargs)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate & build extensions (strict security lints + size caps)
+        shell: bash
+        run: |
+          DIRS="${{ steps.changed.outputs.dirs }}"
+          if [ -z "$DIRS" ]; then
+            echo "No extension directories changed; running workspace validate --all."
+            node packages/cli/bin/hocus-ext.mjs validate --all --strict
+            exit 0
+          fi
+
+          for dir in $DIRS; do
+            echo "::group::Checking $dir"
+            node packages/cli/bin/hocus-ext.mjs validate "$dir" --strict
+            node packages/cli/bin/hocus-ext.mjs build "$dir" --minify --strict
+            echo "::endgroup::"
+          done

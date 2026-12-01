@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "whois-lookup",
+  "name": "WHOIS Lookup",
+  "version": "1.0.0",
+  "description": "Live RDAP / WHOIS domain registration, registrar, nameservers, and expiry lookup.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools", "Cloud"],
+  "keywords": ["whois", "rdap", "domain", "registrar", "expiry", "nameservers", "dnssec"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["rdap.org"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [],
+  "commands": [
+    {
+      "name": "lookup",
+      "title": "WHOIS / RDAP Lookup",
+      "subtitle": "WHOIS Lookup",
+      "description": "Inspect domain registrar, registration/expiry dates, nameservers, and raw RDAP JSON.",
+      "mode": "view",
+      "entry": "src/lookup.tsx",
+      "keywords": ["whois", "rdap", "domain", "registrar", "expiry"]
+    }
+  ]
+}

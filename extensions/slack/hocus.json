@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "slack",
+  "name": "Slack",
+  "version": "1.0.0",
+  "description": "Set Slack status presets, create custom statuses, and quickly open workspace views.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Communication", "Productivity"],
+  "keywords": ["slack", "status", "chat", "team", "presence", "messaging"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["slack.com"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": true,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [
+    {
+      "name": "apiToken",
+      "title": "Slack User OAuth Token",
+      "description": "User OAuth token (xoxp-...) with users.profile:write scope, stored in OS Keychain.",
+      "kind": "password",
+      "required": false,
+      "placeholder": "xoxp-..."
+    },
+    {
+      "name": "workspaceUrl",
+      "title": "Workspace URL",
+      "description": "Optional Slack workspace URL for quick-open links (e.g., https://acme.slack.com).",
+      "kind": "textfield",
+      "required": false,
+      "placeholder": "https://your-team.slack.com"
+    }
+  ],
+  "commands": [
+    {
+      "name": "status",
+      "title": "Set Slack Status",
+      "subtitle": "Slack",
+      "description": "Apply one-click Slack status presets, set a custom status, or jump to your workspace.",
+      "mode": "view",
+      "entry": "src/status.tsx",
+      "keywords": ["status", "meeting", "focus", "commuting", "away", "slack"]
+    }
+  ]
+}

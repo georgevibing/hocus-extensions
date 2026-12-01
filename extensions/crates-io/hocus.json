@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "crates-io",
+  "name": "crates.io",
+  "version": "1.0.0",
+  "description": "Search Rust crates on crates.io, copy Cargo.toml dependencies, and open docs.rs.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["rust", "cargo", "crates", "crates.io", "docs.rs"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["crates.io"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Rust Crates",
+      "subtitle": "crates.io",
+      "description": "Search crates.io packages and copy Cargo.toml lines or open docs.rs.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["rust", "crate", "cargo", "docs.rs"]
+    }
+  ]
+}

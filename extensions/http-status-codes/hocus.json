@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "http-status-codes",
+  "name": "HTTP Status Codes",
+  "version": "1.0.0",
+  "description": "Complete offline HTTP status codes reference (1xx–5xx) with RFC definitions, causes, and header copy actions.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["http", "status", "codes", "rest", "api", "rfc", "404", "500", "200"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search HTTP Status Codes",
+      "subtitle": "HTTP Status Codes",
+      "description": "Browse and filter 1xx–5xx HTTP status codes offline with RFC explanations.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["http", "status", "code", "rfc", "rest"]
+    }
+  ]
+}

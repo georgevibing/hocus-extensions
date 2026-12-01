@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "youtube",
+  "name": "YouTube",
+  "version": "1.0.0",
+  "description": "Search YouTube videos, copy watch or embed links, and jump to Subscriptions, Watch Later, and YouTube Music.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Media"],
+  "keywords": ["youtube", "video", "search", "music", "watch later", "subscriptions"],
+  "platforms": [],
+  "permissions": {
+    "network": ["www.googleapis.com", "i.ytimg.com"],
+    "clipboard": true,
+    "secrets": true
+  },
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "YouTube Data API v3 Key",
+      "description": "Optional API key from Google Cloud Console for inline search results. Leave empty for instant browser search and quick links.",
+      "kind": "password",
+      "required": false,
+      "placeholder": "AIza..."
+    }
+  ],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search YouTube",
+      "subtitle": "YouTube",
+      "description": "Search YouTube videos, copy URLs or embed codes, and jump to YouTube sections.",
+      "mode": "view",
+      "entry": "src/search.tsx",
+      "keywords": ["videos", "watch", "channel", "music", "embed"]
+    }
+  ]
+}

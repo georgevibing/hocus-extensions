@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "cursor-projects",
+  "name": "Cursor Projects",
+  "version": "1.0.0",
+  "description": "Search and open recent Cursor editor folders and workspaces.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["cursor", "editor", "ai", "projects", "workspaces"],
+  "platforms": ["macos", "linux"],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": ["cursor"],
+    "fs_read": [
+      "~/Library/Application Support/Cursor/User/globalStorage",
+      "~/.config/Cursor/User/globalStorage"
+    ],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "commands": [
+    {
+      "name": "projects",
+      "title": "Search Cursor Projects",
+      "subtitle": "Cursor",
+      "description": "Search and open recent Cursor folders and workspaces.",
+      "mode": "view",
+      "entry": "src/projects.tsx",
+      "keywords": ["cursor", "recent", "project", "workspace"]
+    }
+  ]
+}

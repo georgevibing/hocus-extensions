@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "dns-lookup",
+  "name": "DNS Lookup",
+  "version": "1.0.0",
+  "description": "Live DNS record lookup (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA) via Cloudflare DNS-over-HTTPS.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools", "Cloud"],
+  "keywords": ["dns", "dig", "doh", "records", "mx", "txt", "cname", "nameservers", "cloudflare"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["cloudflare-dns.com"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [],
+  "commands": [
+    {
+      "name": "lookup",
+      "title": "DNS Lookup",
+      "subtitle": "DNS Lookup",
+      "description": "Query A, AAAA, CNAME, MX, TXT, NS, SOA, and CAA records over Cloudflare DoH.",
+      "mode": "view",
+      "entry": "src/lookup.tsx",
+      "keywords": ["dns", "dig", "lookup", "a", "aaaa", "mx", "txt", "cname", "ns"]
+    }
+  ]
+}

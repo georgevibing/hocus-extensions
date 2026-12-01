@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & registry outputs
+dist-registry/
+extensions/*/dist/
+extensions/*/*.hocus-ext
+*.hocus-ext
+*.tgz
+
+# TypeScript / caches
+*.tsbuildinfo
+.cache/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

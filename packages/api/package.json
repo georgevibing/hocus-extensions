@@ -1,0 +1,22 @@
+{
+  "name": "@hocus/api",
+  "version": "0.1.0",
+  "description": "TypeScript SDK definitions for Hocus extensions: native UI components, actions, icons, and sandboxed host APIs.",
+  "license": "MIT",
+  "types": "src/index.d.ts",
+  "files": [
+    "src/index.d.ts",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgevibing/hocus-extensions.git",
+    "directory": "packages/api"
+  },
+  "keywords": [
+    "hocus",
+    "extensions",
+    "launcher",
+    "typescript"
+  ]
+}

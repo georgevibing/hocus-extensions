@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "apple-reminders",
+  "name": "Apple Reminders",
+  "version": "1.0.0",
+  "description": "View incomplete Apple Reminders, mark items complete, and create new reminders on macOS.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Productivity"],
+  "keywords": ["apple", "reminders", "macos", "tasks", "todo", "checklist"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": ["osascript"],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [
+    {
+      "name": "defaultList",
+      "title": "Default Reminders List",
+      "description": "Optional default list name when creating new reminders (defaults to your first list).",
+      "kind": "textfield",
+      "required": false,
+      "placeholder": "Reminders"
+    }
+  ],
+  "commands": [
+    {
+      "name": "list",
+      "title": "My Apple Reminders",
+      "subtitle": "Apple Reminders",
+      "description": "View and complete incomplete reminders from macOS Reminders.app.",
+      "mode": "view",
+      "entry": "src/list.tsx",
+      "keywords": ["reminders", "tasks", "list", "incomplete"]
+    },
+    {
+      "name": "create",
+      "title": "Create Apple Reminder",
+      "subtitle": "Apple Reminders",
+      "description": "Create a new reminder in macOS Reminders.app.",
+      "mode": "view",
+      "entry": "src/create.tsx",
+      "keywords": ["create", "new", "reminder", "add"]
+    }
+  ]
+}

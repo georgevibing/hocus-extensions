@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "speedtest",
+  "name": "Speedtest",
+  "version": "1.0.0",
+  "description": "Measure download speed, upload speed, and latency using macOS networkQuality with Cloudflare fallback.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Utilities", "Developer Tools"],
+  "keywords": ["speedtest", "network", "bandwidth", "latency", "ping", "internet"],
+  "platforms": [],
+  "permissions": {
+    "exec": ["networkQuality"],
+    "network": ["speed.cloudflare.com"],
+    "clipboard": true
+  },
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "commands": [
+    {
+      "name": "run",
+      "title": "Run Speedtest",
+      "subtitle": "Speedtest",
+      "description": "Test internet throughput and latency and copy a formatted speed report.",
+      "mode": "view",
+      "entry": "src/run.tsx",
+      "keywords": ["speed", "mbps", "ping", "latency", "networkquality"]
+    }
+  ]
+}

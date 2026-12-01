@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "todoist",
+  "name": "Todoist",
+  "version": "1.0.0",
+  "description": "View, filter, complete, and quickly add Todoist tasks with priority badges and natural-language due dates.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Productivity"],
+  "keywords": ["todoist", "tasks", "todo", "gtd", "checklist", "productivity"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": ["api.todoist.com"],
+    "exec": [],
+    "fs_read": [],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": true,
+    "ai": false,
+    "system": false
+  },
+  "preferences": [
+    {
+      "name": "apiToken",
+      "title": "Todoist API Token",
+      "description": "Personal API token from Todoist Settings → Integrations → Developer.",
+      "kind": "password",
+      "required": false,
+      "placeholder": "Your Todoist API token"
+    }
+  ],
+  "commands": [
+    {
+      "name": "tasks",
+      "title": "Todoist Tasks",
+      "subtitle": "Todoist",
+      "description": "View active Todoist tasks with priority badges and mark tasks complete.",
+      "mode": "view",
+      "entry": "src/tasks.tsx",
+      "keywords": ["tasks", "todo", "inbox", "today"]
+    },
+    {
+      "name": "quick-add",
+      "title": "Quick Add Todoist Task",
+      "subtitle": "Todoist",
+      "description": "Create a new Todoist task with natural-language due string and priority.",
+      "mode": "view",
+      "entry": "src/quick-add.tsx",
+      "keywords": ["add", "create", "new", "task"]
+    }
+  ]
+}

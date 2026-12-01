@@ -1,0 +1,29 @@
+{
+  "name": "hocus-ext",
+  "version": "0.1.0",
+  "description": "CLI for scaffolding, validating, bundling, porting, and publishing Hocus extensions.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "hocus-ext": "./bin/hocus-ext.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgevibing/hocus-extensions.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "hocus",
+    "cli",
+    "extensions",
+    "registry"
+  ]
+}

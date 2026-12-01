@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "git-repos",
+  "name": "Git Repositories",
+  "version": "1.0.0",
+  "description": "Scan local workspace folders for Git repositories, show current branches, and open in Finder or Terminal.",
+  "author": "georgevibing",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "categories": ["Developer Tools"],
+  "keywords": ["git", "repositories", "repos", "branch", "workspace", "terminal"],
+  "platforms": [],
+  "attribution": {
+    "original_author": "Raycast Community",
+    "original_repo": "https://github.com/raycast/extensions",
+    "original_license": "MIT"
+  },
+  "permissions": {
+    "network": [],
+    "exec": ["git"],
+    "fs_read": ["~/workspace", "~/Projects", "~/Developer", "~/Code", "~/src"],
+    "fs_write": [],
+    "clipboard": true,
+    "secrets": false,
+    "ai": false,
+    "system": true
+  },
+  "preferences": [
+    {
+      "name": "roots",
+      "title": "Workspace Roots",
+      "description": "Comma-separated directories to scan for Git repositories.",
+      "kind": "textfield",
+      "required": false,
+      "default": "~/workspace",
+      "placeholder": "~/workspace, ~/Projects"
+    },
+    {
+      "name": "maxDepth",
+      "title": "Scan Depth",
+      "description": "Maximum folder nesting depth to search for .git directories.",
+      "kind": "dropdown",
+      "required": false,
+      "default": "2",
+      "data": [
+        { "title": "1 Level", "value": "1" },
+        { "title": "2 Levels", "value": "2" },
+        { "title": "3 Levels", "value": "3" }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "repos",
+      "title": "Search Local Git Repositories",
+      "subtitle": "Git Repositories",
+      "description": "Find local Git repositories, see active branches, and open them quickly.",
+      "mode": "view",
+      "entry": "src/repos.tsx",
+      "keywords": ["git", "repo", "branch", "workspace"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@hocus/utils",
+  "version": "0.1.0",
+  "description": "TypeScript SDK definitions for Hocus extension hooks and utilities (useFetch, usePromise, useCachedPromise, useCachedState, useForm, useExec, icons, toasts).",
+  "license": "MIT",
+  "types": "src/index.d.ts",
+  "files": [
+    "src/index.d.ts",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@hocus/api": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgevibing/hocus-extensions.git",
+    "directory": "packages/utils"
+  },
+  "keywords": [
+    "hocus",
+    "extensions",
+    "hooks",
+    "utils",
+    "typescript"
+  ]
+}
