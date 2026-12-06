@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "port-manager",
   "name": "Port Manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Inspect listening TCP ports, identify owning processes, open localhost URLs, and kill processes.",
   "author": "georgevibing",
   "license": "MIT",
