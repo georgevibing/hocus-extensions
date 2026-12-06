@@ -66,3 +66,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # gethocus.com lists the store's extensions and their count, read from registry.json at build
+  # time. Once the new registry is live, ask Cloudflare Pages to rebuild the site so it matches.
+  # CF_PAGES_DEPLOY_HOOK is the site project's deploy hook URL (Cloudflare: Workers & Pages →
+  # the site → Settings → Builds → Deploy hooks). Without it this step only notes the skip.
+  rebuild-site:
+    name: Rebuild gethocus.com
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - name: Trigger the site's deploy hook
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::CF_PAGES_DEPLOY_HOOK is not set; gethocus.com was not rebuilt."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Asked Cloudflare Pages to rebuild gethocus.com."
