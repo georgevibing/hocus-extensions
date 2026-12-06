@@ -111,16 +111,48 @@ export default function SpotifyControls() {
   const [state, setState] = useState<SpotifyState>(DEFAULT_STATE);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true);
+  const refresh = useCallback(async (silent = false) => {
+    if (!silent) {
+      setIsLoading(true);
+    }
     const next = await fetchSpotifyState();
     setState(next);
-    setIsLoading(false);
+    if (!silent) {
+      setIsLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    void refresh();
+    void refresh(false);
   }, [refresh]);
+
+  // Tick playback time smoothly every second while playing, and resync silently with Spotify
+  // every 5 seconds (or when the track ends) to catch seeks, track changes, or external pauses.
+  useEffect(() => {
+    if (!state.running || state.playerState !== "playing") {
+      return;
+    }
+    let ticks = 0;
+    const id = setInterval(() => {
+      ticks += 1;
+      let shouldSync = ticks % 5 === 0;
+      setState((prev) => {
+        if (!prev.running || prev.playerState !== "playing") {
+          return prev;
+        }
+        const nextPos = prev.positionSec + 1;
+        if (prev.durationSec > 0 && nextPos >= prev.durationSec) {
+          shouldSync = true;
+          return { ...prev, positionSec: prev.durationSec };
+        }
+        return { ...prev, positionSec: nextPos };
+      });
+      if (shouldSync) {
+        void refresh(true);
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [state.running, state.playerState, state.trackId, refresh]);
 
   const runSpotifyCommand = useCallback(
     async (appleScriptBody: string, successMessage: string) => {
@@ -205,7 +237,7 @@ export default function SpotifyControls() {
                   title="Refresh Now Playing"
                   icon={Icon.ArrowClockwise}
                   shortcut={{ modifiers: ["cmd"], key: "r" }}
-                  onAction={refresh}
+                  onAction={() => void refresh(false)}
                 />
               </ActionPanel>
             }
@@ -228,7 +260,7 @@ export default function SpotifyControls() {
                   onAction={() => runSpotifyCommand("activate", "Launched Spotify")}
                 />
                 <Action.OpenInBrowser title="Open Spotify Web" url="https://open.spotify.com" />
-                <Action title="Refresh Status" icon={Icon.ArrowClockwise} onAction={refresh} />
+                <Action title="Refresh Status" icon={Icon.ArrowClockwise} onAction={() => void refresh(false)} />
               </ActionPanel>
             }
           />
