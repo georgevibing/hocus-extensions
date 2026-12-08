@@ -2,13 +2,13 @@
   "schema_version": 1,
   "id": "docker",
   "name": "Docker",
-  "version": "1.0.0",
-  "description": "Inspect and control local Docker containers: start, stop, restart, and view logs.",
+  "version": "1.0.1",
+  "description": "Inspect and control local Docker containers, start Docker Desktop or OrbStack, and view live logs.",
   "author": "georgevibing",
   "license": "MIT",
   "icon": "assets/icon.svg",
   "categories": ["Developer Tools"],
-  "keywords": ["docker", "containers", "devops", "logs", "images"],
+  "keywords": ["docker", "containers", "devops", "logs", "images", "orbstack"],
   "platforms": [],
   "attribution": {
     "original_author": "Raycast Community",
@@ -23,7 +23,7 @@
     "clipboard": true,
     "secrets": false,
     "ai": false,
-    "system": false
+    "system": true
   },
   "commands": [
     {
