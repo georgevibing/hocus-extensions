@@ -110,6 +110,8 @@ export default function Command() {
 
   const { data, isLoading, error, revalidate } = usePromise(fetchTailscaleDevices, [], {
     failureToastOptions: false,
+    // Follow changes made elsewhere while the view is on screen.
+    refreshInterval: 10000,
   });
 
   const devices = useMemo(() => {

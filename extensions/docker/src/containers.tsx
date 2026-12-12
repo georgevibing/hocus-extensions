@@ -297,6 +297,8 @@ export default function DockerContainers() {
 
   const { data, isLoading, revalidate } = usePromise(fetchDockerState, [], {
     failureToastOptions: false,
+    // Follow changes made elsewhere while the view is on screen.
+    refreshInterval: 5000,
   });
 
   useEffect(() => {

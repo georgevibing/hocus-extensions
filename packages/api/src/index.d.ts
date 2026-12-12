@@ -944,6 +944,14 @@ export interface Navigation {
 /** Hook returning `{ push, pop }` to navigate between extension views. */
 export function useNavigation(): Navigation;
 
+/**
+ * Whether the view is on screen. Hocus keeps a view open while the launcher hides, so a view
+ * that shows live state can read it again when this turns `true`. While hidden, `setInterval`
+ * callbacks wait and each fires once when the view is shown again; `usePromise`, `useFetch`,
+ * `useExec` and `useCachedPromise` read again on show by themselves.
+ */
+export function useVisibility(): boolean;
+
 // ---------------------------------------------------------------------------
 // Clipboard, LocalStorage, and Cache
 // ---------------------------------------------------------------------------
@@ -1134,12 +1142,19 @@ export interface ExecOptions {
   input?: string;
   /** Execution timeout in milliseconds (default: 15000). */
   timeoutMs?: number;
+  /**
+   * Start the program and return at once, leaving it running (a keep-awake `caffeinate`, a
+   * server). No output is read and `timeoutMs` does not apply; the result carries its `pid`.
+   */
+  detached?: boolean;
 }
 
 export interface ExecResult {
   stdout: string;
   stderr: string;
   exitCode: number;
+  /** The process id, for `detached` runs. */
+  pid?: number;
 }
 
 /**

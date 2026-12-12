@@ -80,6 +80,18 @@ export default function CoffeePresets() {
     void refresh();
   }, [refresh]);
 
+  // A timed preset ends by itself and another app can start or stop caffeinate: check every 5 s
+  // while the view is on screen (Hocus pauses this while hidden and runs it once on show).
+  useEffect(() => {
+    const id = setInterval(() => {
+      void checkCaffeinatePids().then((current) => {
+        setPids(current);
+        if (current.length === 0) setActiveLabel(null);
+      });
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+
   const stopCoffee = useCallback(async () => {
     if (environment.platform !== "macos") {
       await showToast({ style: Toast.Style.Failure, title: "macOS Required" });
@@ -108,7 +120,8 @@ export default function CoffeePresets() {
       try {
         await exec("pkill", ["-x", "caffeinate"], { timeoutMs: 2000 }).catch(() => {});
         const args = preset.durationSec ? ["-di", "-t", String(preset.durationSec)] : ["-di"];
-        await exec("caffeinate", args, { timeoutMs: 400 }).catch(() => {});
+        // Detached: caffeinate keeps running after this returns (a timed run would be stopped).
+        await exec("caffeinate", args, { detached: true });
         setActiveLabel(preset.title);
         await showToast({ style: Toast.Style.Success, title: "Coffee Activated", message: preset.title });
         await refresh();

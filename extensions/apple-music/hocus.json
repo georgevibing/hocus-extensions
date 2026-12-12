@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "apple-music",
   "name": "Apple Music",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Control Apple Music playback on macOS, inspect Now Playing, and copy track details.",
   "author": "georgevibing",
   "license": "MIT",

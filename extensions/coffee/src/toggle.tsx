@@ -23,8 +23,8 @@ export default async function ToggleCoffeeCommand() {
       return;
     }
 
-    // Start caffeinate preventing display & idle sleep; short timeout lets the command return cleanly
-    await exec("caffeinate", ["-di"], { timeoutMs: 400 }).catch(() => {});
+    // Detached: caffeinate keeps the Mac awake after this command returns.
+    await exec("caffeinate", ["-di"], { detached: true });
     await showHUD("☕ Coffee On: Keeping Mac awake");
   } catch {
     await showHUD("Could not toggle Coffee state");

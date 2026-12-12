@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "docker",
   "name": "Docker",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Inspect and control local Docker containers, start Docker Desktop or OrbStack, and view live logs.",
   "author": "georgevibing",
   "license": "MIT",

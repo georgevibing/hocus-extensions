@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "spotify",
   "name": "Spotify",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Control Spotify playback on macOS, inspect the current track, copy track links, and open Spotify Web.",
   "author": "georgevibing",
   "license": "MIT",

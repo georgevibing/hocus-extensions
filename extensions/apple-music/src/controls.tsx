@@ -108,15 +108,51 @@ export default function AppleMusicControls() {
   const [state, setState] = useState<MusicState>(DEFAULT_STATE);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true);
+  const refresh = useCallback(async (silent = false) => {
+    if (!silent) {
+      setIsLoading(true);
+    }
     const next = await fetchAppleMusicState();
     setState(next);
-    setIsLoading(false);
+    if (!silent) {
+      setIsLoading(false);
+    }
   }, []);
 
   useEffect(() => {
     void refresh();
+  }, [refresh]);
+
+  // Follow the player while the view is on screen: read it every 2 s (whatever its state,
+  // so a play, pause, skip or launch done elsewhere shows up) and move the position every second
+  // while playing. Hocus pauses intervals while the launcher is hidden and fires them once when
+  // it is shown again; the gap since the last tick tells that apart, and the player is read at
+  // once then.
+  useEffect(() => {
+    let ticks = 0;
+    let lastTick = Date.now();
+    const id = setInterval(() => {
+      const now = Date.now();
+      const resumed = now - lastTick > 1500;
+      lastTick = now;
+      ticks += 1;
+      let sync = resumed || ticks % 2 === 0;
+      setState((prev) => {
+        if (resumed || !prev.running || prev.playerState !== "playing") {
+          return prev;
+        }
+        const nextPos = prev.positionSec + 1;
+        if (prev.durationSec > 0 && nextPos >= prev.durationSec) {
+          sync = true;
+          return { ...prev, positionSec: prev.durationSec };
+        }
+        return { ...prev, positionSec: nextPos };
+      });
+      if (sync) {
+        void refresh(true);
+      }
+    }, 1000);
+    return () => clearInterval(id);
   }, [refresh]);
 
   const runMusicCommand = useCallback(
@@ -128,7 +164,9 @@ export default function AppleMusicControls() {
       try {
         await exec("osascript", ["-e", `tell application "Music" to ${appleScriptBody}`], { timeoutMs: 5000 });
         await showToast({ style: Toast.Style.Success, title: successTitle });
-        await refresh();
+        // Music takes a moment to report a new track or state: read now and once more.
+        await refresh(true);
+        setTimeout(() => void refresh(true), 600);
       } catch (error) {
         await showToast({
           style: Toast.Style.Failure,

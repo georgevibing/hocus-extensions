@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "tailscale",
   "name": "Tailscale",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "List Tailscale tailnet devices, check online status, and copy IPs, MagicDNS names, or SSH commands.",
   "author": "georgevibing",
   "license": "MIT",

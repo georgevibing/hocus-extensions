@@ -58,6 +58,11 @@ export interface UseFetchOptions<T, U = T> {
   initialData?: U;
   /** Whether to execute immediately on mount (default: `true`). */
   execute?: boolean;
+  /**
+   * Read again when the view is shown after a hide, at most once every 5 s, keeping the data on
+   * screen meanwhile (default: `true`). Turn off for calls that cost money or rate limit.
+   */
+  revalidateOnFocus?: boolean;
   /** Keep showing previous `data` while re-fetching on URL/arg changes. */
   keepPreviousData?: boolean;
   /** Custom response parser; defaults to `response.json()`. */
@@ -92,6 +97,11 @@ export function useFetch<T = unknown, U = T>(
 export interface UsePromiseOptions<T> {
   /** Execute immediately when `true` (default: `true`). */
   execute?: boolean;
+  /**
+   * Read again when the view is shown after a hide, at most once every 5 s, keeping the data on
+   * screen meanwhile (default: `true`). Turn off for calls that cost money or rate limit.
+   */
+  revalidateOnFocus?: boolean;
   /** Callback invoked when the promise rejects. */
   onError?: (error: Error) => void;
   /** Callback invoked when the promise resolves. */
@@ -222,6 +232,8 @@ export function useForm<T extends Form.Values = Form.Values>(
 export interface UseExecOptions<T = string> extends ExecOptions {
   /** Execute immediately on mount (default: `true`). */
   execute?: boolean;
+  /** Run again when the view is shown after a hide, at most once every 5 s (default: `true`). */
+  revalidateOnFocus?: boolean;
   /** Initial data shown while the command runs. */
   initialData?: T;
   /** Keep showing previous output while re-running. */

@@ -193,6 +193,8 @@ async function scanPorts(): Promise<PortScanResult> {
 export default function InspectListeningPorts() {
   const { data, isLoading, revalidate } = usePromise(scanPorts, [], {
     failureToastOptions: false,
+    // Follow changes made elsewhere while the view is on screen.
+    refreshInterval: 5000,
   });
 
   const ports = data?.ports ?? [];
